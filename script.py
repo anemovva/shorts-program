@@ -5,6 +5,9 @@ import whisper
 import ffmpeg
 from mutagen.mp3 import MP3
 import selenium
+import os
+import random
+
 
 # Get 1st argument passed to the script
 # arg1 = sys.argv[1]
@@ -19,6 +22,12 @@ import selenium
 audio_file = 'AITA_Homophobic.mp3'
 redditlink = 'https://www.reddit.com/r/AmItheAsshole/comments/1hb0dpx/aita_for_refusing_to_babysit_after_my_sister/'
 
+
+doneys = os.listdir('parkourvids/')
+# Get first vid in the list
+ind = 0
+currentvid = 'parkourvids/' + doneys[ind]
+offset = 0
 # loop lines in todolist.txt
 todo = open('todolist.txt', 'r')
 for line in todo:
@@ -61,29 +70,39 @@ for line in todo:
 
     # Get a random video clip from parkourvids/ folder
     # first list all files in the folder
-    import os
-    import random
-    video_clips = os.listdir('parkourvids/')
-    video_clip = 'parkourvids/' + random.choice(video_clips)
-
+    
+    # Get the duration of the audio
+    audio = MP3(audio_file + ".mp3")
+    audio_duration = audio.info.length
+    if offset + audio_duration+1 > float(ffmpeg.probe(currentvid)['format']['duration']):
+        ind += 1
+        # Move the parkour clip to the usedvids/ folder
+        os.rename(currentvid, 'usedvids/' + currentvid.split('/')[-1])
+        currentvid = 'parkourvids/' + doneys[ind]
+        offset = 0
+    
+    input_vid = ffmpeg.input(currentvid, ss=offset)
+    input_vid = input_vid.filter('scale', w=-2, h=1920)
+    input_vid = input_vid.crop(width=1080, height=1920, x='(in_w-out_w)/2', y='(in_h-out_h)/2')
+    print(ffmpeg.probe(currentvid)['format']['duration'])
+    print(offset + audio_duration+1)
+    offset += audio_duration+1
     # Use ffmpeg to merge the video clip with the audio, and then add captions
 
     # Open parkour.mp4 to edit the video
-    input_video = ffmpeg.input(video_clip)
-    # Turn video into mobile phone dimensions (1080x2160), if its too small make it the same proportion
-    # stretch height to 2160
-    input_video = input_video.filter('scale', w=-2, h=1920)
-    input_video = input_video.crop(width=1080, height=1920, x='(in_w-out_w)/2', y='(in_h-out_h)/2')
+    # input_video = ffmpeg.input(video_clip)
+    # # Turn video into mobile phone dimensions (1080x2160), if its too small make it the same proportion
+    # # stretch height to 2160
+    # input_video = input_video.filter('scale', w=-2, h=1920)
+    # input_video = input_video.crop(width=1080, height=1920, x='(in_w-out_w)/2', y='(in_h-out_h)/2')
 
+    input_video = input_vid
 
     input_audio = ffmpeg.input(audio_file+'.mp3')
     # Add the audio file to the video
     input_video = ffmpeg.concat(input_video, input_audio, v=1, a=1)
     # Cut the video to the length of the audio + 1 second
-    # Get the duration of the audio
-    audio = MP3(audio_file)
-    audio_duration = audio.info.length
-    input_video = input_video.trim(start=0, end=audio_duration+1)
+    # input_video = input_video.trim(start=0, end=audio_duration+1)
 
     # Get the first segment and remove it from the list
     first_segment = newsegments.pop(0)
@@ -185,9 +204,9 @@ for line in todo:
         
     # End
     output_video = 'done/' + storyname + '.mp4'
-    ffmpeg.output(input_video, output_video).run()
+    ffmpeg.output(input_video, output_video, t=audio_duration+1).run()
     
     # Move the parkour clip to the usedvids/ folder
-    os.rename(video_clip, 'usedvids/' + video_clip.split('/')[-1])
+    # os.rename(video_clip, 'usedvids/' + video_clip.split('/')[-1])
     
     print(f'Video saved to {output_video}')
