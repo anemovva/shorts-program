@@ -46,9 +46,6 @@ for line in todo:
     model = whisper.load_model('turbo')
     # Set the max line length to 100 characters
     result = model.transcribe(audio_file+'.mp3', word_timestamps=True, )
-
-    print(result["segments"])
-
     alltext = result["text"]
     wordtimestamps = []
     for segment in result["segments"]:
