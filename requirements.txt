@@ -1,5 +1,0 @@
-openai-whisper
-ffmpeg-python
-mutagen
-selenium
-pillow

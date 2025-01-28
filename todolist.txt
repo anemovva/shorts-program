@@ -1,8 +1,3 @@
-Rev_Cancer,https://www.reddit.com/r/ProRevenge/comments/hy52be/fiance_left_me_due_to_my_cancer_diagnosis_i_left/
-Rev_Cancer2,https://www.reddit.com/r/ProRevenge/comments/hy52be/fiance_left_me_due_to_my_cancer_diagnosis_i_left/
-Rev_Cancer3,https://www.reddit.com/r/ProRevenge/comments/hy52be/fiance_left_me_due_to_my_cancer_diagnosis_i_left/
-Rev_Dog,https://www.reddit.com/r/ProRevenge/comments/5wi64w/neighbor_sued_me_after_harassing_my_dog_for/
-Rev_Landlord,https://www.reddit.com/r/ProRevenge/comments/bgpmpf/bad_landlord_scams_his_tenants_goes_to_jail/
-Rev_Landlord2,https://www.reddit.com/r/ProRevenge/comments/bgpmpf/bad_landlord_scams_his_tenants_goes_to_jail/
-Rev_Slumlord,https://www.reddit.com/r/ProRevenge/comments/6kscff/25000_revenge_on_my_slumlord/
-Rev_Slumlord2,https://www.reddit.com/r/ProRevenge/comments/6kscff/25000_revenge_on_my_slumlord/
+RU_Immigrant,https://www.reddit.com/r/BestofRedditorUpdates/comments/y8z737/my_29f_parents_ghosted_me_5_years_ago_after_my/
+RU_Immigrant2,https://www.reddit.com/r/BestofRedditorUpdates/comments/y8z737/my_29f_parents_ghosted_me_5_years_ago_after_my/
+RU_Immigrant3,https://www.reddit.com/r/BestofRedditorUpdates/comments/y8z737/my_29f_parents_ghosted_me_5_years_ago_after_my/

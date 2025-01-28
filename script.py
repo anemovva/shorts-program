@@ -8,6 +8,8 @@ import selenium
 import os
 import random
 
+import warnings
+warnings.filterwarnings("ignore")
 
 # Get 1st argument passed to the script
 # arg1 = sys.argv[1]
@@ -27,18 +29,19 @@ doneys = os.listdir('parkourvids/')
 # Get first vid in the list
 ind = 0
 currentvid = 'parkourvids/' + doneys[ind]
-offset = 0
+offset = 1000
 # loop lines in todolist.txt
 todo = open('todolist.txt', 'r')
 for line in todo:
     # Before comma is storyname, after is reddit link
     storyname, redditlink = line.split(',')
+    print(f"Making {storyname} from {redditlink}")
     audio_file = 'audiofiles/' + storyname + '.mp3'
 
     tospeedup = ffmpeg.input(audio_file)
     tospeedup = tospeedup.filter('atempo', 1.1)
     tospeedup = tospeedup.output(audio_file+'.mp3')
-    ffmpeg.run(tospeedup)
+    ffmpeg.run(tospeedup, quiet=True, overwrite_output=True)
 
     input_audio = ffmpeg.input(audio_file+'.mp3')
 
@@ -81,8 +84,9 @@ for line in todo:
     input_vid = ffmpeg.input(currentvid, ss=offset)
     input_vid = input_vid.filter('scale', w=-2, h=1920)
     input_vid = input_vid.crop(width=1080, height=1920, x='(in_w-out_w)/2', y='(in_h-out_h)/2')
-    print(ffmpeg.probe(currentvid)['format']['duration'])
-    print(offset + audio_duration+1)
+    # print(ffmpeg.probe(currentvid)['format']['duration'])
+    # print(offset + audio_duration+1)
+    
     offset += audio_duration+1
     # Use ffmpeg to merge the video clip with the audio, and then add captions
 
@@ -174,7 +178,7 @@ for line in todo:
         # Save
         title_card.save("reddit_title_card.png")
 
-        print("Screenshot taken successfully!")
+        # print("Screenshot taken successfully!")
 
     finally:
         driver.quit()
@@ -201,9 +205,12 @@ for line in todo:
         
     # End
     output_video = 'done/' + storyname + '.mp4'
-    ffmpeg.output(input_video, output_video, t=audio_duration+1).run()
+    ffmpeg.output(input_video, output_video, t=audio_duration+1).run(quiet=True, overwrite_output=True)
     
     # Move the parkour clip to the usedvids/ folder
     # os.rename(video_clip, 'usedvids/' + video_clip.split('/')[-1])
     
     print(f'Video saved to {output_video}')
+    
+print("All done!")  
+print(offset)

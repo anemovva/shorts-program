@@ -146,7 +146,7 @@ for line in longfile:
         
         input_audio = ffmpeg.input(audio_file)
         input_video = ffmpeg.input(currentvid, ss=offset)
-        
+        input_audio = input_audio.filter('apad', pad_dur=1)
         input_video = ffmpeg.concat(input_video, input_audio, v=1, a=1)
         
         first_segment = newsegments.pop(0)
@@ -202,6 +202,8 @@ for line in longfile:
         
         input_audio = ffmpeg.input(audio_file)
         input_video = ffmpeg.input(currentvid, ss=offset)
+        # Pad silence to the end of the video
+        input_audio = input_audio.filter('apad', pad_dur=1)
         input_video = ffmpeg.concat(input_video, input_audio, v=1, a=1)
         
         audio = MP3(audio_file)
@@ -221,8 +223,8 @@ for line in longfile:
 # # Concatenate all the parts
 print("Concatenating all parts...")
 
-final_clip = concatenate_videoclips(partpaths)
-final_clip.write_videofile("finallong.mp4", codec="libx264", fps=30)
+final_clip = concatenate_videoclips(parts)
+final_clip.write_videofile("done/finallong.mp4", codec="libx264", fps=30)
 
 for part in partpaths:
     os.remove(part)
