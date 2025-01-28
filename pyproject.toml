@@ -1,0 +1,17 @@
+[project]
+name = "shorts-program"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ffmpeg-python>=0.2.0",
+    "kokoro-onnx>=0.3.6",
+    "moviepy>=1.0.3",
+    "mutagen>=1.47.0",
+    "openai-whisper>=20240930",
+    "pillow>=11.1.0",
+    "praw>=7.8.1",
+    "selenium>=4.28.1",
+    "soundfile>=0.13.1",
+]
