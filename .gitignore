@@ -14,4 +14,9 @@
 /used-audio
 /usedvids
 /parkourvids-old
+/longforms
 show_mem.c
+models/voices.bin
+models/kokoro-v0_19.onnx
+uv.lock
+finder.py
