@@ -29,7 +29,7 @@ doneys = os.listdir('parkourvids/')
 # Get first vid in the list
 ind = 0
 currentvid = 'parkourvids/' + doneys[ind]
-offset = 1000
+offset = 0
 # loop lines in todolist.txt
 todo = open('todolist.txt', 'r')
 for line in todo:
