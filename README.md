@@ -40,7 +40,7 @@ Make sure you have the following programs installed
 
     - `audiofiles/`: This directory will store the generated audio files.
     - `parkourvids/`: Place your parkour video clips in this directory. The script will randomly select videos from here.
-    - `textfiles/`: This directory should contain your `long.txt` file, which includes the Reddit stories to be processed.
+    - `textfiles/`: This directory should contain your `long.txt` file, which includes the Reddit stories to be processed into long videos, as well as your `todolist.txt` file which is the same for shorts.
     - `done/`: The final generated videos will be saved in this directory.
     - `usedvids/`: This directory can be used to store video clips that have already been used.
 
@@ -52,7 +52,11 @@ Make sure you have the following programs installed
 
 1. Prepare your `todolist.txt` file with the format:
     ```
-    storyname,redditlink
+    TITLE:<filename>
+    <redditlink>
+    <post title>
+    <post text>
+    ...
     ```
 
 2. Run the script:
